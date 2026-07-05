@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TBMA_PBCP_UPL'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TBMA_PBCP_UPL'
+  }
+}
+define service ZUI_TBMA_PBCP_UPL_O4 provider contracts odata_v4_ui {
+  expose ZC_TBMA_PBCP_UPL;
+}

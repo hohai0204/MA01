@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMC_MA</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class for MA</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_MA</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Cost Center &amp; does not exist.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_MA</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Cost Center &amp; does not exist in Company Code &amp;.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMC_MA</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Lỗi dòng &amp; :Tổng amount phân bổ không bằng số tiền phân bổ từ costcenter.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

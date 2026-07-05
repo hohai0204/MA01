@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TBMA_PBCP_UPL'
+@MappingRole: true
+define role ZR_TBMA_PBCP_UPL {
+  grant select on ZR_TBMA_PBCP_UPL
+  where TRUE;
+}

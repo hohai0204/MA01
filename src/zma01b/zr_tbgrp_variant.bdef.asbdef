@@ -1,0 +1,71 @@
+managed implementation in class ZBP_R_TBGRP_VARIANT unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_TBGRP_VARIANT alias ZrTbgrpVariant
+persistent table ZTB_GRP_VARIANT
+extensible
+draft table ZTBGRP_VARIANT_D
+etag master LastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master( global )
+//early numbering
+{
+
+
+  field ( mandatory : create )
+   Zplant,
+   ZgroupName,
+   Zmatnr,
+   Zsdate,
+   Zedate,
+   zalpha,
+   znum;
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Zplant,
+   zgroup,
+   zalpha,
+   znum,
+   ZgroupName,
+   Zmatnr,
+   Zsdate,
+   Zedate;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZTB_GRP_VARIANT corresponding extensible
+  {
+    Zplant = ZPLANT;
+    Zgroup = ZGROUP;
+    ZgroupName = ZGROUP_NAME;
+    Zmatnr = ZMATNR;
+    Zsdate = ZSDATE;
+    Zedate = ZEDATE;
+    ZmatnrName = ZMATNR_NAME;
+    Ztype = ZTYPE;
+    zalpha = zalpha;
+    znum = znum;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

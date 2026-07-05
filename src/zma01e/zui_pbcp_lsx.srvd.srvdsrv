@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition App phân bổ chi phí về LSX'
+define service ZUI_PBCP_LSX {
+  expose ZMA_I_ZMA01E_PBCP;
+}

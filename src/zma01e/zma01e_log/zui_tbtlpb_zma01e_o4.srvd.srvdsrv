@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TBTLPB_ZMA01E'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TBTLPB_ZMA01E'
+  }
+}
+define service ZUI_TBTLPB_ZMA01E_O4 provider contracts odata_v4_ui {
+  expose ZC_TBTLPB_ZMA01E;
+}

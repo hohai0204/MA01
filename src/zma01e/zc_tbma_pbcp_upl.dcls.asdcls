@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_TBMA_PBCP_UPL'
+@MappingRole: true
+define role ZC_TBMA_PBCP_UPL {
+  grant select on ZC_TBMA_PBCP_UPL
+  where INHERITING CONDITIONS FROM ENTITY ZR_TBMA_PBCP_UPL REPLACING { ROOT WITH _BaseEntity };
+}

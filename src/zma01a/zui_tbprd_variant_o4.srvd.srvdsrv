@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TBPRD_VARIANT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TBPRD_VARIANT'
+  }
+}
+define service ZUI_TBPRD_VARIANT_O4 provider contracts odata_v4_ui {
+  expose ZC_TBPRD_VARIANT;
+}

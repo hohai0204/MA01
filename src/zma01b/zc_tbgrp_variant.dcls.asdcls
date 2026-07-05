@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_TBGRP_VARIANT'
+@MappingRole: true
+define role ZC_TBGRP_VARIANT {
+  grant select on ZC_TBGRP_VARIANT
+  where INHERITING CONDITIONS FROM ENTITY ZR_TBGRP_VARIANT REPLACING { ROOT WITH _BaseEntity };
+}

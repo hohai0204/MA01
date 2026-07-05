@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TBGRP_VARIANT'
+@MappingRole: true
+define role ZR_TBGRP_VARIANT {
+  grant select on ZR_TBGRP_VARIANT
+  where TRUE;
+}

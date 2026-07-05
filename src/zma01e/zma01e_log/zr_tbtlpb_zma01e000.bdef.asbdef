@@ -1,0 +1,77 @@
+managed implementation in class ZBP_R_TBTLPB_ZMA01E000 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_TBTLPB_ZMA01E000 alias ZrTbtlpbZma01e000
+persistent table ZTB_TLPB_ZMA01E
+extensible
+draft table ZTBTLPB_ZM0000_D
+etag master LocalLastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Companycode,
+   Plant,
+   Glaccount,
+   Costcenter,
+   Manufacturingorder,
+   Material,
+   PbType,
+   Zstt,
+   Fiscalyear,
+   Fiscalperiod;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Companycode,
+   Plant,
+   Glaccount,
+   Costcenter,
+   Manufacturingorder,
+   Material,
+   PbType,
+   Zstt,
+   Fiscalyear,
+   Fiscalperiod;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZTB_TLPB_ZMA01E corresponding extensible
+  {
+    Companycode = COMPANYCODE;
+    Plant = PLANT;
+    Glaccount = GLACCOUNT;
+    Costcenter = COSTCENTER;
+    Manufacturingorder = MANUFACTURINGORDER;
+    Material = MATERIAL;
+    PbType = PB_TYPE;
+    Zstt = ZSTT;
+    Fiscalyear = FISCALYEAR;
+    Fiscalperiod = FISCALPERIOD;
+    Ztylephanbo = ZTYLEPHANBO;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

@@ -1,0 +1,20 @@
+unmanaged implementation in class zbp_ma_i_zma01e_pbcp unique;
+strict ( 1 ); //Uncomment this line in order to enable strict mode 2. The strict mode has two variants (strict(1), strict(2)) and is prerequisite to be future proof regarding syntax and to be able to release your BO.
+
+define behavior for ZMA_I_ZMA01E_PBCP //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) companyCode, Plant, GLAccount, CostCenter, ManufacturingOrder, Material;
+   action ( features : instance )  InputTyle parameter ZC_PARAMETER_UPHSPB  result [1] $self;
+    action (features : instance ) uploadTyle  result [1..*] $self;
+//   action (features : instance ) uploadPBCP  result [1..*] $self;
+    action (features : instance ) Post result [1..*] $self;
+    action (features : instance ) reversed result [1..*] $self;
+
+}

@@ -1,0 +1,212 @@
+@Metadata.layer: #CORE
+annotate entity ZMA_I_ZMA01E_PBCP with
+{
+  // --- Facets: Định nghĩa vùng hiển thị ---
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      type: #COLLECTION,
+      label: 'Thông tin chung',
+      position: 10
+    },
+    {
+      id: 'DetailSpec',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Chi tiết kỹ thuật',
+      parentId: 'GeneralInfo',
+      position: 10
+    }
+  ]
+
+  // --- Columns (UI.lineItem) ---
+  @EndUserText.label: 'Company Code'
+  @UI: { lineItem: [ { position: 10 },
+  //  {  type: #FOR_ACTION, dataAction: 'InputTyle', label: 'Input Tỷ lệ' },
+  {  type: #FOR_ACTION, dataAction: 'Post', label: 'Post' ,  invocationGrouping: #CHANGE_SET },
+  {  type: #FOR_ACTION, dataAction: 'Reversed', label: 'Reversed' , invocationGrouping: #CHANGE_SET },
+   { type: #FOR_INTENT_BASED_NAVIGATION, semanticObject: 'zzma_upl', semanticObjectAction: 'display', label: 'Upload Phân bổ chi phí' }
+
+   ],
+   identification: [ { position: 10 } ] }
+
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.mandatory: true
+  @Consumption.valueHelpDefinition: [
+     { entity:  { name:    'I_CompanyCodeStdVH',
+                  element: 'CompanyCode' }
+     }]
+  companyCode;
+  @EndUserText.label: 'STT'
+  @UI: { lineItem: [ { position: 10 } ], identification: [ { position: 10 } ] }
+  @Consumption.filter.hidden: true
+  zstt;
+  @EndUserText.label: 'Plant'
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ] }
+  @Consumption.filter.hidden: true
+  @Consumption.valueHelpDefinition: [{
+    qualifier: '',
+    entity: {
+        name: 'I_Plant',
+        element: 'Plant'
+    }
+    }]
+  Plant;
+  @EndUserText.label: 'Group Account'
+  @UI.selectionField: [{ position: 20  }]
+  @UI: { lineItem: [ { hidden: true } ], identification: [ { hidden: true } ] }
+  GLGroup;
+  @EndUserText.label: 'Order Status'
+  @UI.selectionField: [{ position: 80  }]
+  @UI: { lineItem: [ { hidden: true } ], identification: [ { hidden: true } ] }
+  //         @Consumption.valueHelpDefinition: [
+  //        { entity:  { name:    'ZI_MO_STATUS_VLH',
+  //                     element: 'value_low' }
+  //        }]
+  mo_status_gr;
+
+  @EndUserText.label: 'Tài khoản phân bổ'
+  @UI: { lineItem: [ { position: 30 } ], identification: [ { position: 30 } ] }
+  @Consumption.filter.hidden: true
+  GLAccount;
+  @EndUserText.label: 'Cost center'
+  @UI: { lineItem: [ { position: 40 } ], identification: [ { position: 40 } ] }
+  @Consumption.filter.hidden: true
+  CostCenter;
+  @EndUserText.label: 'Tên cost center'
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ] }
+  @Consumption.filter.hidden: true
+  CostCenterName;
+  @EndUserText.label: 'Lệnh sản xuất'
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ] }
+  @Consumption.filter.hidden: true
+  ManufacturingOrder;
+  @EndUserText.label: 'Mã TP/BTP theo LSX '
+  @UI: { lineItem: [ { position: 70 } ], identification: [ { position: 70 } ] }
+  @Consumption.filter.hidden: true
+  Material;
+  @EndUserText.label: 'Tên nhóm sản phẩm'
+  @UI: { lineItem: [ { position: 80 } ], identification: [ { position: 80 } ] }
+  @Consumption.filter.hidden: true
+  MaterialName;
+  @EndUserText.label: 'Cost center LSX'
+  @UI: { lineItem: [ { position: 90 } ], identification: [ { position: 80 } ] }
+  @Consumption.filter.hidden: true
+  COstcenter_LSX;
+  @EndUserText.label: 'Tên cost center LSX'
+  @UI: { lineItem: [ { position: 100 } ], identification: [ { position: 80 } ] }
+  @Consumption.filter.hidden: true
+  COstcenterName_LSX;
+  @EndUserText.label: 'Phương thức phân bổ '
+  @UI: { lineItem: [ { position: 110 } ] }
+  @UI.selectionField: [{ position: 10  }]
+
+  PB_Type;
+
+
+
+  @EndUserText.label: 'Tải khoản nhận phân bổ'
+  @UI: { lineItem: [ { position: 120 } ] }
+  @Consumption.filter.hidden: true
+  PB_GLAccount;
+  @EndUserText.label: 'Số tiền phân bổ từ cost center'
+  @UI: { lineItem: [ { position: 140 } ] }
+  @Consumption.filter.hidden: true
+  pb_Amount;
+  @EndUserText.label: 'Số lượng nhập kho'
+  @UI: { lineItem: [ { position: 150 } ] }
+  @Consumption.filter.hidden: true
+  pb_quantity;
+  @EndUserText.label: 'Số lượng nhập kho (ĐVT quy đổi)'
+  @UI: { lineItem: [ { position: 160 } ] }
+  @Consumption.filter.hidden: true
+  pb_quantity_bun;
+  @EndUserText.label: 'Tổng số lượng nhập kho'
+  @UI: { lineItem: [ { position: 170 } ] }
+  @Consumption.filter.hidden: true
+  pb_sumquantity;
+  @UI.hidden: true
+  pb_heso;
+  @EndUserText.label: 'Số tiền nhận phân bổ về LSX'
+
+  @UI: { lineItem: [ { position: 190 } ] }
+  @Consumption.filter.hidden: true
+  LSX_Amount;
+  @EndUserText.label: 'Journal Entry'
+  @UI: { lineItem: [ { position: 200 } ] }
+  @Consumption.filter.hidden: true
+  JournalEntry;
+  @EndUserText.label: 'Reversed Journal Entry'
+  @UI: { lineItem: [ { position: 210 } ] }
+  @Consumption.filter.hidden: true
+  JournalEntryReversed;
+  @UI: { lineItem: [ { position: 300 } ] }
+  @UI: { identification: [ { hidden: true } ] }
+  @UI.selectionField: [{ position: 90 }]
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_FiscalYearForCompanyCode', element: 'FiscalYear' },
+                                       distinctValues: true,
+                                        label  : 'Fiscal Year - Value Help', useForValidation: true
+                                       } ]
+  FiscalYear;
+
+  @UI: { lineItem: [ {  position: 310  } ] }
+  @UI: { identification: [ { hidden: true } ] }
+  @UI.selectionField: [{ position: 100 }]
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_FiscalYearPeriodForCmpnyCode', element: 'FiscalPeriod' },
+                                   distinctValues: true,
+                                    label  : 'Fiscal Period - Value Help', useForValidation: true
+                                   } ]
+  FiscalPeriod;
+
+  @UI: { lineItem: [ { hidden: true } ] }
+  @UI: { identification: [ { hidden: true } ] }
+  @UI.selectionField: [{ position:110  }]
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.defaultValue: 'PB'
+
+  AccountingDocumentType;
+  @UI: { lineItem: [ { hidden: true } ] }
+  @UI: { identification: [ { hidden: true } ] }
+  @UI.selectionField: [{ position: 120 }]
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+  DocumentDate;
+  @UI: { lineItem: [ { hidden: true } ] }
+  @UI: { identification: [ { hidden: true } ] }
+  @UI.selectionField: [{ position: 130 }]
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+  PostingDate;
+  @UI: { lineItem: [ { hidden: true } ] }
+  @UI: { identification: [ { hidden: true } ] }
+  @UI.selectionField: [{ position: 140 }]
+  @Consumption.filter.selectionType: #SINGLE
+  AccountingDocumentHeaderText;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem: [ { position: 290 } ] }
+  @Consumption.filter.hidden: true
+  zstatsus_desc;
+
+
+  @EndUserText.label: 'Order Status'
+  @UI: { lineItem: [ { position: 160 } ] }
+  @Consumption.filter.hidden: true
+  MO_Status;
+  // --- Ẩn các trường kỹ thuật hoặc mã ID không cần thiết trên UI ---
+
+  @UI.hidden: true
+  pb_cuky;
+  @UI.hidden: true
+  pb_uom;
+  @UI.hidden: true
+  pb_bun;
+  @UI.hidden: true
+  zstatus;
+}

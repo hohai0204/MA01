@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TBUPLOAD_ZMA01'
+@MappingRole: true
+define role ZR_TBUPLOAD_ZMA01 {
+  grant select on ZR_TBUPLOAD_ZMA01
+  where TRUE;
+}

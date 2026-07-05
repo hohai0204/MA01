@@ -1,0 +1,65 @@
+managed implementation in class ZBP_R_TBHSPB unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_TBHSPB alias ZrTbhspb
+persistent table ZTB_HSPB
+extensible
+draft table ZTBHSPB_D
+etag master LastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Zplant,
+   Zgroup,
+   Zmatnr;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Zplant,
+   Zgroup,
+   Zmatnr;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZTB_HSPB corresponding extensible
+  {
+    Zplant = ZPLANT;
+    Zgroup = ZGROUP;
+    Zmatnr = ZMATNR;
+    Zmaktx = ZMAKTX;
+    ZmatnrName = ZMATNR_NAME;
+    Ztype = ZTYPE;
+    Zmatnr1 = ZMATNR1;
+    ZgroupName = ZGROUP_NAME;
+    Zhspb = ZHSPB;
+    Zcuky = ZCUKY;
+    Zbomver = ZBOMVER;
+    Zbomqty = ZBOMQTY;
+    Zdvt = ZDVT;
+    Zhspbma = ZHSPBMA;
+    Zdatema = ZDATEMA;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

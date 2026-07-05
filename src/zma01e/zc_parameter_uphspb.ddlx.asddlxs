@@ -1,0 +1,15 @@
+@Metadata.layer: #CORE
+annotate entity ZC_PARAMETER_UPHSPB
+    with 
+{
+//@UI.parameterAbsence: true
+@UI.lineItem: [{ position: 10 }]
+  attachment;
+
+  @UI.hidden: true
+  mimetype;
+
+  @UI.hidden: true
+  filename;
+    
+}
